@@ -1,0 +1,422 @@
+/* ==========================================================
+   Tarjeta Navideña Minimalista (press-to-open)
+   Archivos: diseno.css
+   ========================================================== */
+
+/* ================================
+   GOOGLE FONTS (recuerda poner
+   el <link> en el HTML, NO aquí)
+   ================================ */
+
+/* ================================
+   VARIABLES NAVIDEÑAS
+   ================================ */
+:root {
+  --red: #b11226;
+  --dark-red: #7a0c1a;
+  --green: #1f6f43;
+  --gold: #f4d47c;
+  --cream: #fff7ec;
+  --bg: linear-gradient(135deg, #7a0c1a, #b11226);
+  --shadow: rgba(0, 0, 0, 0.35);
+  --radius: 24px;
+}
+
+/* ================================
+   RESET BÁSICO
+   ================================ */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  font-family: 'Dancing Script', cursive;
+}
+
+/* ================================
+   CONTENEDOR GENERAL
+   ================================ */
+.page {
+  width: 100%;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.stage {
+  width: min(900px, 100%);
+  background: radial-gradient(circle at top, #fff, #f7efe3);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 80px var(--shadow);
+}
+
+/* ================================
+   TARJETA 3D
+   ================================ */
+.fold {
+  width: 100%;
+  height: 540px;
+  position: relative;
+  perspective: 1600px;
+  cursor: pointer;
+}
+
+.fold__inside,
+.fold__cover {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ================================
+   PORTADA
+   ================================ */
+.fold__cover {
+  background: linear-gradient(160deg, var(--red), var(--dark-red));
+  transform-origin: left center;
+  transition: transform 0.8s cubic-bezier(.2,.9,.2,1);
+  box-shadow: 0 25px 60px rgba(0,0,0,.4);
+}
+
+.fold.is-open .fold__cover {
+  transform: rotateY(-160deg);
+}
+
+.cover {
+  height: 100%;
+  padding: 28px;
+  color: white;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 18px;
+}
+
+.cover__photoFrame {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid var(--gold);
+  box-shadow: 0 14px 30px rgba(0,0,0,.4);
+  aspect-ratio: 16/9;
+}
+
+.cover__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  text-align: center;
+  color: var(--gold);
+  text-shadow: 0 4px 12px rgba(0,0,0,.5);
+}
+
+/* ================================
+   INTERIOR
+   ================================ */
+.fold__inside {
+  background: linear-gradient(180deg, #fff7ec, #f1e3cf);
+}
+
+.inside {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 6px 1fr;
+}
+
+/* Línea central dorada */
+.inside__divider {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--gold),
+    transparent
+  );
+}
+
+/* Columnas */
+.inside__col {
+  padding: 28px;
+}
+
+/* ================================
+   TÍTULOS NAVIDEÑOS
+   ================================ */
+.headline {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.headline__feliz {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  color: var(--green);
+}
+
+.headline__navidad {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  color: var(--red);
+  text-shadow: 0 4px 10px rgba(0,0,0,.25);
+}
+
+/* ================================
+   MENSAJES
+   ================================ */
+.message {
+  margin-top: 50px;
+  text-align: center;
+  font-size: 20px;
+  color: #5a2a1a;
+  line-height: 1.6;
+}
+
+.message--big {
+  margin-top: 26px;
+  font-size: 28px;
+  color: var(--red);
+  font-weight: bold;
+}
+
+/* ================================
+   FIRMA
+   ================================ */
+.signature {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 20px;
+  color: #4a1f14;
+}
+
+.signature__name {
+  color: var(--dark-red);
+  font-weight: 700;
+}
+
+/* ================================
+   SELLO DECORATIVO
+   ================================ */
+.stamp {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+.stamp__icon {
+  width: 52px;
+  height: 60px;
+  background: var(--red);
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 10px 22px rgba(0,0,0,.3);
+}
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+@media (max-width: 860px) {
+  .fold {
+    height: auto;
+  }
+
+  .inside {
+    grid-template-columns: 1fr;
+  }
+
+  .inside__divider {
+    display: none;
+  }
+}
+/* ================================
+   RENO NAVIDEÑO 🦌
+   ================================ */
+
+.reindeerWrap {
+  margin-top: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.reindeer {
+  width: min(300px, 90%);
+  height: auto;
+}
+
+/* Luces */
+.lights__wire {
+  fill: none;
+  stroke: #5a2a1a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.lights__bulb {
+  opacity: 0.95;
+}
+
+.b1 { fill: #e74c3c; }
+.b2 { fill: #3498db; }
+.b3 { fill: #2ecc71; }
+.b4 { fill: #f1c40f; }
+.b5 { fill: #9b59b6; }
+
+/* Cuernos */
+.antler {
+  fill: none;
+  stroke: #6a4a2a;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Cabeza */
+.head {
+  fill: #d4a373;
+}
+
+.snout {
+  fill: #eac8a1;
+}
+
+.eye {
+  fill: #1c1c1c;
+}
+
+.nose {
+  fill: #c0392b;
+}
+
+.smile {
+  fill: none;
+  stroke: #4a1f14;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+/* ================================
+   RENO NAVIDEÑO 🦌
+   ================================ */
+
+.reindeerWrap {
+  margin-top: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.reindeer {
+  width: min(300px, 90%);
+  height: auto;
+}
+
+/* Luces */
+.lights__wire {
+  fill: none;
+  stroke: #5a2a1a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.lights__bulb {
+  opacity: 0.95;
+}
+
+.b1 { fill: #e74c3c; }
+.b2 { fill: #3498db; }
+.b3 { fill: #2ecc71; }
+.b4 { fill: #f1c40f; }
+.b5 { fill: #9b59b6; }
+
+/* Cuernos */
+.antler {
+  fill: none;
+  stroke: #6a4a2a;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Cabeza */
+.head {
+  fill: #d4a373;
+}
+
+.snout {
+  fill: #eac8a1;
+}
+
+.eye {
+  fill: #1c1c1c;
+}
+
+.nose {
+  fill: #c0392b;
+}
+
+.smile {
+  fill: none;
+  stroke: #4a1f14;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+/* ================================
+   NIEVE ❄️
+   ================================ */
+
+.snow {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 10%, white, transparent),
+    radial-gradient(3px 3px at 40% 30%, white, transparent),
+    radial-gradient(2px 2px at 60% 50%, white, transparent),
+    radial-gradient(3px 3px at 80% 70%, white, transparent),
+    radial-gradient(2px 2px at 10% 90%, white, transparent);
+  background-size: 300px 300px;
+  animation: snowFall 22s linear infinite;
+
+  z-index: 999;
+}
+
+@keyframes snowFall {
+  0% {
+    background-position: 0 -300px;
+  }
+  100% {
+    background-position: 0 300px;
+  }
+}
+/* ================================
+   SANTA 🎅
+   ================================ */
+
+.santa {
+  position: fixed;
+  top: 20%;
+  left: -120px;
+  font-size: 64px;
+  animation: santaFly 18s linear infinite;
+  z-index: 998;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.4));
+}
+
+@keyframes santaFly {
+  0% {
+    transform: translateX(-150px) rotate(-5deg);
+  }
+  100% {
+    transform: translateX(120vw) rotate(5deg);
+  }
+}
+
